@@ -1658,3 +1658,71 @@ body.dark .search-row input {
     background: #1f1d33;
     color: var(--ink);
 }
+
+
+/* ===== Лабораторная №13. Форма обратной связи ===== */
+.contact-form select {
+    border: 1px solid #57546e;
+    border-radius: .7rem;
+    padding: 1rem;
+    background: #302e49;
+    color: white;
+    font: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+.contact-form select:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    font: inherit;
+}
+
+.contact-form .agreement {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.contact-form input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.char-count {
+    color: #9996b0;
+    font-size: .78rem;
+    text-align: right;
+}
+
+.contact-form .invalid {
+    border-color: #ff7b7b;
+}
+
+.contact-form .valid {
+    border-color: #5fd39a;
+}
+
+.contact-form input[type="checkbox"].invalid {
+    outline: 2px solid #ff7b7b;
+}
+
+.form-feedback {
+    margin: 0;
+    color: #7fe3b0;
+    font-weight: 700;
+}
+
+body.dark .contact-form select {
+    background: #1f1d33;
+    color: var(--ink);
+}

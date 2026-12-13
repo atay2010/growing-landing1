@@ -798,3 +798,14 @@ console.log('Поиск "галереей":', searchProjects(projects, 'гале
 console.log('Поиск " REACT ":', searchProjects(projects, ' REACT ').length);       // технология, пробелы и регистр
 console.log('Пустая строка:', searchProjects(projects, '').length);                // все проекты
 console.log('Поиск "zzz":', searchProjects(projects, 'zzz').length);               // нет совпадений
+
+
+// ===== Задания 6–7. Форма обратной связи и получение данных =====
+const contactForm = document.querySelector('#contact-form');
+
+contactForm.addEventListener('submit', function (event) {
+  event.preventDefault();                          // страница не перезагружается
+  const data = new FormData(contactForm);          // собираем поля с атрибутом name
+  console.log(Object.fromEntries(data));           // объект: ключи = name полей
+  console.log('Согласие:', data.get('agreement')); // "on" если отмечен, null если нет
+});
