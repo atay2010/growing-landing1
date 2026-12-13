@@ -781,15 +781,20 @@ clearSearchButton.addEventListener('click', function () {
   searchInput.focus();
 });
 
-// ===== Задание 3. Поиск по названию =====
+// ===== Задания 3–4. Поиск по названию, описанию и технологиям =====
 function searchProjects(list, query = '') {
   const text = query.trim().toLowerCase();   // убираем пробелы и приводим к нижнему регистру
   return list.filter(function (project) {
-    return project.title.toLowerCase().includes(text);
+    return project.title.toLowerCase().includes(text) ||
+      project.description.toLowerCase().includes(text) ||
+      project.technologies.some(function (tech) {
+        return tech.toLowerCase().includes(text);
+      });
   });
 }
 
-console.log('Поиск "tech":', searchProjects(projects, 'tech').length);       // часть названия
-console.log('Поиск " TECH ":', searchProjects(projects, ' TECH ').length);   // пробелы и регистр не мешают
-console.log('Пустая строка:', searchProjects(projects, '').length);          // все проекты
-console.log('Поиск "zzz":', searchProjects(projects, 'zzz').length);         // нет совпадений
+console.log('Поиск "tech":', searchProjects(projects, 'tech').length);             // часть названия
+console.log('Поиск "галереей":', searchProjects(projects, 'галереей').length);     // только описание
+console.log('Поиск " REACT ":', searchProjects(projects, ' REACT ').length);       // технология, пробелы и регистр
+console.log('Пустая строка:', searchProjects(projects, '').length);                // все проекты
+console.log('Поиск "zzz":', searchProjects(projects, 'zzz').length);               // нет совпадений
