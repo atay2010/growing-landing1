@@ -692,6 +692,7 @@ function updateCounter(count) {
 
 // ===== Задание 13. Состояние и «Показать ещё» =====
 // Единое состояние (задание 15)
+let query = '';        // текст из поля поиска (лаб. 13)
 let category = 'all';
 let technology = 'all';
 let sortBy = 'default';
@@ -714,7 +715,8 @@ function updateEmptyState(list) {
 
 // ===== Задание 15. Единое обновление =====
 function updateProjects() {
-  const byCategory = filterProjects(projects, category);
+  const bySearch = searchProjects(projects, query);       // лаб. 13: сначала поиск
+  const byCategory = filterProjects(bySearch, category);
   const byTechnology = filterByTechnology(byCategory, technology);
   const sorted = sortProjects(byTechnology, sortBy);
   renderProjects(sorted, limit);
@@ -755,3 +757,39 @@ showMoreButton.addEventListener('click', showMore);
 
 // Начальный вызов после подключения событий
 updateProjects();
+
+
+// ==================================================
+// ЛАБОРАТОРНАЯ №13. Поиск, формы, RegExp и валидация
+// ==================================================
+
+// ===== Задание 2. Поле поиска =====
+const searchInput = document.querySelector('#project-search');
+const clearSearchButton = document.querySelector('#clear-search');
+
+searchInput.addEventListener('input', function () {
+  query = searchInput.value;   // строка из поля попадает в состояние
+  limit = 4;                   // новый запрос: снова показываем первые 4
+  updateProjects();
+});
+
+clearSearchButton.addEventListener('click', function () {
+  searchInput.value = '';      // очищаем поле
+  query = '';
+  limit = 4;
+  updateProjects();            // обновляем вручную: при очистке из кода событие input не срабатывает
+  searchInput.focus();
+});
+
+// ===== Задание 3. Поиск по названию =====
+function searchProjects(list, query = '') {
+  const text = query.trim().toLowerCase();   // убираем пробелы и приводим к нижнему регистру
+  return list.filter(function (project) {
+    return project.title.toLowerCase().includes(text);
+  });
+}
+
+console.log('Поиск "tech":', searchProjects(projects, 'tech').length);       // часть названия
+console.log('Поиск " TECH ":', searchProjects(projects, ' TECH ').length);   // пробелы и регистр не мешают
+console.log('Пустая строка:', searchProjects(projects, '').length);          // все проекты
+console.log('Поиск "zzz":', searchProjects(projects, 'zzz').length);         // нет совпадений

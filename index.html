@@ -106,8 +106,16 @@
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Мои <em>проекты.</em></h2></div>
-            <p class="section-intro">Карточки создаются из массива объектов с помощью JavaScript. Выберите категорию,
-                технологию и сортировку.</p></div>
+            <p class="section-intro">Карточки создаются из массива объектов с помощью JavaScript. Введите запрос, выберите
+                категорию, технологию и сортировку.</p></div>
+        <div class="project-search">
+            <label for="project-search">Поиск по проектам</label>
+            <div class="search-row">
+                <input type="search" id="project-search" name="search" placeholder="Название, описание или технология"
+                       autocomplete="off">
+                <button type="button" class="button button-outline" id="clear-search">Очистить</button>
+            </div>
+        </div>
         <div class="portfolio-controls">
             <div class="portfolio-filters" id="project-filters">
                 <button type="button" class="category filter-button active" data-category="all">Все</button>
@@ -138,7 +146,7 @@
         <div class="projects-grid" id="projects-list"></div>
         <div class="empty-state hidden" id="empty-state">
             <h3>Ничего не найдено</h3>
-            <p>Для выбранных категории и технологии проектов нет. Попробуйте изменить фильтры.</p>
+            <p>По вашему запросу и выбранным фильтрам проектов нет. Измените запрос или фильтры.</p>
         </div>
         <div class="show-more-wrap">
             <button type="button" class="button button-outline" id="show-more">Показать ещё</button>
