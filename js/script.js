@@ -1,0 +1,757 @@
+// ===== Задание 1. Что есть на странице =====
+// Блоки страницы: .hero (первый экран), #about (обо мне),
+// #statistics (статистика), #contact (форма обратной связи).
+// Свойства разработчика: name, position, age, projectCount,
+// monthsLearning, isAvailable.
+
+// ===== Задание 2. Объект developer =====
+const developer = {
+  name: 'Атай',
+  position: 'Начинающий веб-разработчик',
+  age: 19,
+  projectCount: 5,
+  monthsLearning: 8,
+  isAvailable: true
+};
+console.log('Имя: ' + developer.name);
+console.log('Профессия: ' + developer.position);
+
+// ===== Задание 3. typeof =====
+console.log('typeof name: ' + typeof developer.name);                 // string
+console.log('typeof age: ' + typeof developer.age);                   // number
+console.log('typeof projectCount: ' + typeof developer.projectCount); // number
+console.log('typeof isAvailable: ' + typeof developer.isAvailable);   // boolean
+// typeof показывает тип значения: строка, число или логическое значение.
+
+// ===== Задание 4. Вложенный объект contacts =====
+developer.contacts = {
+  email: 'student@example.com',
+  phone: '+996700123456',
+  city: 'Бишкек'
+};
+console.log('Email: ' + developer.contacts.email);
+console.log('Телефон: ' + developer.contacts.phone);
+console.log('Город: ' + developer.contacts.city);
+
+// ===== Задание 5. Квадратные скобки =====
+console.log(developer['name']);
+console.log(developer['contacts']['city']);
+// developer["name"] - ключ написан строкой, берётся свойство name.
+// developer[name] - без кавычек JS ищет переменную name, её нет,
+// поэтому будет ошибка (а в браузере name - это что-то другое).
+
+// ===== Задание 6. Изменение значений =====
+console.log('Было: ' + developer['position'] + ', проектов ' + developer['projectCount'] + ', месяцев ' + developer['monthsLearning']);
+developer['position'] = 'JavaScript Developer';
+developer['projectCount'] = developer['projectCount'] + 1;
+developer['monthsLearning'] = developer['monthsLearning'] + 2;
+console.log('Стало: ' + developer['position'] + ', проектов ' + developer['projectCount'] + ', месяцев ' + developer['monthsLearning']);
+
+// ===== Задание 7. Новые свойства =====
+developer.status = 'Учусь и работаю';
+developer.contacts['telegram'] = '@student_demo';
+console.log('Статус: ' + developer.status);
+console.log('Telegram: ' + developer.contacts.telegram);
+
+// ===== Задание 8. Оператор in =====
+console.log('name' in developer);            // true
+console.log('portfolioUrl' in developer);    // false
+console.log('contacts' in developer);        // true
+console.log('email' in developer.contacts);  // true
+// in проверяет, есть ли такой ключ в объекте.
+// "email" in developer = false, потому что email лежит
+// внутри contacts, а не прямо в developer.
+
+// ===== Задание 9. undefined и null =====
+developer.middleName = undefined;
+developer.contacts.telegram = null;
+console.log('middleName in developer: ' + ('middleName' in developer));      // true
+console.log('middleName === undefined: ' + (developer.middleName === undefined)); // true
+console.log('telegram in contacts: ' + ('telegram' in developer.contacts));  // true
+console.log('telegram === null: ' + (developer.contacts.telegram === null)); // true
+// Ключ есть, хотя значение пустое: in даёт true.
+
+// ===== Задание 10. delete =====
+developer.tempNote = 'временная заметка';
+console.log('tempNote in developer: ' + ('tempNote' in developer));  // true
+delete developer.tempNote;
+console.log('tempNote in developer: ' + ('tempNote' in developer));  // false
+console.log('tempNote: ' + developer.tempNote);                      // undefined
+// delete убирает ключ совсем, а null - ключ остаётся, просто значение "пусто".
+
+// ===== Задание 11. Приветствие в .hero =====
+document.querySelector('#developer-name').textContent = 'Привет! Я ' + developer.name + ' 👋';
+
+// ===== Задание 12. Должность в .hero =====
+document.querySelector('#developer-position').textContent = developer.position;
+
+// ===== Задание 13. Город и email в блоке "Обо мне" =====
+document.querySelector('#developer-city').textContent = 'Город: ' + developer.contacts.city;
+document.querySelector('#developer-email').textContent = 'Email: ' + developer.contacts.email;
+
+// ===== Задание 14. Статистика =====
+document.querySelector('#stat-projects').textContent = developer.projectCount;
+document.querySelector('#stat-experience').textContent = developer.monthsLearning;
+// #stat-skills не трогаю, там остаётся "—"
+
+// ===== Задание 15. Доступность =====
+if (developer.isAvailable === true) {
+  document.querySelector('#developer-availability').textContent = 'Открыт к новым проектам';
+} else {
+  document.querySelector('#developer-availability').textContent = 'Сейчас не принимаю проекты';
+}
+
+
+// ==================================================
+// ЛАБОРАТОРНАЯ №9. Массивы и циклы
+// ==================================================
+
+// ===== Задание 1. Анализ Growing Landing =====
+// Через JS уже выводятся: приветствие, должность, город, email, статистика, доступность.
+// Пока статичны: навыки (#skills-list) и карточки услуг (#services-list).
+// Объект developer объявлен через const, но свойства ему добавлять можно.
+
+// ===== Задание 2. Массив developer.skills =====
+developer.skills = ['HTML', 'CSS', 'JavaScript', 'Git', 'Figma'];
+console.log(developer.skills);
+// typeof [] даёт "object": массив это тоже объект
+
+// ===== Задание 3. Индексы =====
+console.log(developer.skills[0]);                              // HTML
+console.log(developer.skills[2]);                              // JavaScript
+console.log(developer.skills[developer.skills.length - 1]);    // Figma
+// skills[5] нет: индексы идут с 0, поэтому пятый элемент это skills[4]
+
+// ===== Задание 4. Изменяем элемент =====
+const oldSkill = developer.skills[2];
+developer.skills[2] = 'TypeScript';
+console.log('Было: ' + oldSkill + ', стало: ' + developer.skills[2]);
+developer.skills[2] = 'JavaScript';   // возвращаем обратно
+
+// ===== Задание 5. length на странице =====
+document.querySelector('#skills-count').textContent = developer.skills.length;
+
+// ===== Задание 6. push() =====
+const newLength = developer.skills.push('React');   // push возвращает новую длину
+console.log('Новая длина: ' + newLength + ', добавлен: ' + developer.skills[developer.skills.length - 1]);
+
+// ===== Задание 7. pop() =====
+const removedSkill = developer.skills.pop();        // pop возвращает удалённый элемент
+console.log('Удалён: ' + removedSkill);
+document.querySelector('#skills-count').textContent = developer.skills.length;
+
+// ===== Задание 8. Цикл for =====
+for (let i = 0; i < developer.skills.length; i++) {
+  console.log(i + ': ' + developer.skills[i]);
+}
+
+// ===== Задание 9. while и for...of =====
+let w = 0;
+while (w < developer.skills.length) {
+  console.log('while: ' + developer.skills[w]);
+  w++;   // без этого цикл будет бесконечным
+}
+for (const skill of developer.skills) {
+  console.log('for...of: ' + skill);
+}
+
+// ===== Задание 10. Навыки в DOM =====
+const skillsList = document.querySelector('#skills-list');
+for (let i = 0; i < developer.skills.length; i++) {
+  const tag = document.createElement('span');
+  tag.textContent = developer.skills[i];
+  skillsList.appendChild(tag);
+}
+
+// ===== Задание 11. Массив developer.services =====
+developer.services = [
+  { icon: '◈', title: 'Лендинги', description: 'Современные одностраничные сайты с понятной структурой.' },
+  { icon: '▦', title: 'Адаптивная вёрстка', description: 'Аккуратные интерфейсы для телефона, планшета и компьютера.' },
+  { icon: '⌘', title: 'Интерактивность', description: 'Кнопки, формы и динамические элементы — скоро на JavaScript.' }
+];
+console.log(developer.services[0].title);
+console.log(developer.services.length);
+// developer.services.title даёт undefined: services это массив, а title есть у элементов
+
+// ===== Задание 12. Контейнер #services-list =====
+// Статичные article удалены из index.html, остался пустой контейнер.
+
+// ===== Задание 14. Четвёртая услуга (push до цикла) =====
+// developer.services.push({
+//   icon: '⚙',
+//   title: 'Веб-приложения',
+//   description: 'Разработка интерактивных веб-приложений.'
+// });
+
+// ===== Задание 13. Карточки циклом =====
+const servicesList = document.querySelector('#services-list');
+for (let i = 0; i < developer.services.length; i++) {
+  const card = document.createElement('article');
+  card.classList.add('service-card');
+
+  const icon = document.createElement('span');
+  icon.classList.add('service-icon');
+  icon.textContent = developer.services[i].icon;
+
+  const number = document.createElement('span');
+  number.classList.add('card-number');
+  number.textContent = String(i + 1).padStart(2, '0');
+
+  const title = document.createElement('h3');
+  title.textContent = developer.services[i].title;
+
+  const description = document.createElement('p');
+  description.textContent = developer.services[i].description;
+
+  const arrow = document.createElement('span');
+  arrow.classList.add('card-arrow');
+  arrow.textContent = '↗';
+
+  card.appendChild(icon);
+  card.appendChild(number);
+  card.appendChild(title);
+  card.appendChild(description);
+  card.appendChild(arrow);
+  servicesList.appendChild(card);
+}
+
+// ===== Задание 15. Проверка =====
+// Название услуги меняется в массиве и после перезагрузки меняется карточка.
+// Массив после отрисовки сам DOM не обновляет, поэтому дальше (лаба 10)
+// вызываем функции отрисовки ещё раз
+
+
+// ==================================================
+// ЛАБОРАТОРНАЯ №10. Функции
+// ==================================================
+
+// ===== Задание 1. Function Declaration: sayHello() =====
+function sayHello() {
+  console.log('Привет, Growing Landing!');
+}
+sayHello();
+sayHello();
+
+// ===== Задание 2. Параметр и аргумент: greet(name) =====
+// name - параметр, "Айбек" и "Алина" - аргументы
+function greet(name) {
+  console.log('Привет, ' + name);
+}
+greet('Айбек');
+greet('Алина');
+
+// ===== Задание 3. Несколько параметров: calculateTotal() =====
+function calculateTotal(price, quantity) {
+  return price * quantity;
+}
+const total = calculateTotal(500, 3);
+console.log(total); // 1500
+
+// ===== Задание 4. Возврат значения: calculateDiscount() =====
+function calculateDiscount(price, percent) {
+  const discount = price * percent / 100;
+  return price - discount;
+}
+const finalPrice = calculateDiscount(1000, 15);
+console.log(finalPrice); // 850
+
+// ===== Задание 5. console.log() против return =====
+function printNumber() {
+  console.log(10);          // только выводит, a return нет
+}
+function returnNumber() {
+  return 10;                // возвращает значение, ничего не выводит
+}
+const printed = printNumber();
+const returned = returnNumber();
+console.log(printed);   // undefined
+console.log(returned);  // 10
+
+// ===== Задание 6. Область видимости: getDeveloperInfo() =====
+function getDeveloperInfo() {
+  const info = 'Разработчик: ' + developer.name; // info - локальная, developer - внешняя
+  return info;
+}
+console.log(getDeveloperInfo());
+// console.log(info); // ReferenceError: info is not defined (info видна только внутри функции)
+
+// ===== Задание 7. Function Expression: getProjectCount =====
+const getProjectCount = function () {
+  return developer.projectCount;
+};
+console.log(getProjectCount());
+
+// ===== Задание 8. Arrow Function: getExperience =====
+const getExperience = () => developer.monthsLearning;
+console.log(getExperience());
+
+// ===== Задание 9. Сравнение трёх способов =====
+function getJsDeclaration() {
+  return 'JavaScript';
+}
+const getJsExpression = function () {
+  return 'JavaScript';
+};
+const getJsArrow = () => 'JavaScript';
+console.log(getJsDeclaration());
+console.log(getJsExpression());
+console.log(getJsArrow());
+// Function Declaration JS читает до выполнения кода, поэтому её можно вызвать
+// раньше строки объявления. А const-функция создаётся, только когда дойдёт
+// до этой строки, раньше будет ошибка (переменная ещё не инициализирована).
+
+// ===== Задание 10. showSkills(skills) =====
+function showSkills(skills) {
+  for (let i = 0; i < skills.length; i++) {
+    console.log(skills[i]);
+  }
+}
+showSkills(developer.skills); //выводим через шоускиллс
+
+// ===== Задание 11. createSkillTag(skill) =====
+function createSkillTag(skill) {
+  const tag = document.createElement('span');
+  tag.textContent = skill;   // стили берутся из .pill-row span
+  return tag;                // на страницу не добавляем, только возвращаем
+}
+
+// ===== Задание 12. renderSkills(skills) =====
+function renderSkills(skills) {
+  const list = document.querySelector('#skills-list');
+  list.replaceChildren();    // очищаем, чтобы не было дублирования
+  for (let i = 0; i < skills.length; i++) {
+    list.appendChild(createSkillTag(skills[i]));
+  }
+}
+renderSkills(developer.skills);
+//выводит навыки на страницу, вызываем в конце, чтобы отрисовать после изменений
+
+// ===== Задание 13. createServiceCard(service, index) =====
+function createServiceCard(service, index) {
+  const card = document.createElement('article');
+  card.classList.add('service-card');
+
+  const icon = document.createElement('span');
+  icon.classList.add('service-icon');
+  icon.textContent = service.icon;
+
+  const number = document.createElement('span');
+  number.classList.add('card-number');
+  number.textContent = String(index + 1).padStart(2, '0');
+
+  const title = document.createElement('h3');
+  title.textContent = service.title;
+
+  const description = document.createElement('p');
+  description.textContent = service.description;
+
+  const arrow = document.createElement('span');
+  arrow.classList.add('card-arrow');
+  arrow.textContent = '↗';
+
+  card.appendChild(icon);
+  card.appendChild(number);
+  card.appendChild(title);
+  card.appendChild(description);
+  card.appendChild(arrow);
+  return card;
+}
+// cобирает 5 карточек
+
+// ===== Задание 14. renderServices(services) =====
+function renderServices(services) {
+  const list = document.querySelector('#services-list');
+  list.replaceChildren();
+  for (let i = 0; i < services.length; i++) {
+    list.appendChild(createServiceCard(services[i], i));
+  }
+}
+renderServices(developer.services);
+
+// ===== Задание 15. Добавляем услугу и проверяем =====
+// четвёртая услуга уже добавлена в лабе 9, поэтому push сработает только если их три
+if (developer.services.length === 3) {
+  developer.services.push({
+    icon: '❖',
+    title: 'Веб-приложения',
+    description: 'Небольшие приложения с формами, списками и поиском.'
+  });
+}
+renderSkills(developer.skills);
+renderServices(developer.services);
+
+// меняем название одной услуги и рисуем заново
+developer.services[0].title = 'Лендинги под ключ';
+renderServices(developer.services);
+
+
+// ==================================================
+// ЛАБОРАТОРНАЯ №11. События и интерактивность
+// ==================================================
+
+// ===== Задание 1. Проверка исходной страницы =====
+// На странице есть кнопка темы (.theme-toggle), FAQ (.faq-item) и отзывы (#review-card).
+// Скрипт подключён с defer, в консоли ошибок нет.
+
+// ===== Задание 2. Находим кнопку темы =====
+const themeButton = document.querySelector('.theme-toggle');
+console.log(themeButton);   // если вывелось null, значит селектор неверный
+
+// ===== Задания 3, 4, 5. Клик по кнопке темы =====
+themeButton.addEventListener('click', function (event) {
+  // 3. event - объект события: type это тип, target это элемент, на который нажали
+  console.log(event.type, event.target);
+
+  // 4. toggle: если класса dark нет - добавит, если есть - уберёт
+  document.body.classList.toggle('dark');
+
+  // 5. проверяем, какая сейчас тема, и меняем иконку и aria-атрибуты
+  if (document.body.classList.contains('dark')) {
+    themeButton.textContent = '☀';
+    themeButton.setAttribute('aria-label', 'Включить светлую тему');
+    themeButton.setAttribute('aria-pressed', 'true');
+  } else {
+    themeButton.textContent = '☾';
+    themeButton.setAttribute('aria-label', 'Включить тёмную тему');
+    themeButton.setAttribute('aria-pressed', 'false');
+  }
+});
+
+// ===== Задание 6. Исследуем FAQ =====
+const faqQuestions = document.querySelectorAll('.faq-question');
+console.log('Вопросов в FAQ: ' + faqQuestions.length);   // 3
+for (const question of faqQuestions) {
+  console.log(question.textContent.trim());
+}
+
+// ===== Задание 7. Разметка FAQ =====
+// В HTML каждый вопрос это button внутри .faq-item, у ответов есть id
+// (faq-answer-1, 2, 3), кнопки связаны с ними через aria-controls,
+// aria-expanded="false" - сначала все ответы закрыты.
+
+// ===== Задания 8, 9, 10. Открываем и закрываем ответы =====
+const faqItems = document.querySelectorAll('.faq-item');
+
+for (const button of faqQuestions) {
+  button.addEventListener('click', function () {
+    // 8. closest ищет ближайшего родителя с классом faq-item
+    const item = button.closest('.faq-item');
+    const wasOpen = item.classList.contains('active');
+
+    // 9. сначала закрываем все вопросы
+    for (const otherItem of faqItems) {
+      otherItem.classList.remove('active');
+      const otherButton = otherItem.querySelector('.faq-question');
+      otherButton.setAttribute('aria-expanded', 'false');
+      otherButton.querySelector('span').textContent = '＋';
+    }
+
+    // потом открываем нажатый, но только если он был закрыт
+    // (так повторный клик по открытому просто закрывает его)
+    if (wasOpen === false) {
+      item.classList.add('active');
+      // 10. знак − и aria-expanded для открытого вопроса
+      button.setAttribute('aria-expanded', 'true');
+      button.querySelector('span').textContent = '－';
+    }
+  });
+}
+
+// ===== Задание 11. Массив отзывов =====
+// отзывы учебные, вымышленные
+const reviews = [
+  {
+    text: '«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!»',
+    author: 'Алина М.',
+    initials: 'АМ',
+    rating: 5
+  },
+  {
+    text: '«Понятная структура и удобная навигация, всё работает на телефоне.»',
+    author: 'Нурлан К.',
+    initials: 'НК',
+    rating: 4
+  },
+  {
+    text: '«Хорошая стартовая страница, видно, что автор постоянно учится.»',
+    author: 'Айгерим Т.',
+    initials: 'АТ',
+    rating: 5
+  }
+];
+let currentIndex = 0;
+console.log(reviews[currentIndex]);
+
+// ===== Задание 12. renderSlide() =====
+function renderSlide() {
+  const review = reviews[currentIndex];
+
+  document.querySelector('#review-text').textContent = review.text;
+  document.querySelector('#review-author').textContent = review.author;
+  document.querySelector('#review-avatar').textContent = review.initials;
+
+  // звёзды: ★ повторяем rating раз, остальные пустые ☆ (всего 5)
+  const stars = document.querySelector('#review-stars');
+  stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+  stars.setAttribute('aria-label', 'Оценка: ' + review.rating + ' из 5');
+
+  // счётчик в формате 01 / 03
+  const number = String(currentIndex + 1).padStart(2, '0');
+  const all = String(reviews.length).padStart(2, '0');
+  document.querySelector('#review-counter').textContent = number + ' / ' + all;
+}
+
+// ===== Задание 13. nextSlide() =====
+function nextSlide() {
+  // после последнего (2) остаток от деления даёт снова 0
+  currentIndex = (currentIndex + 1) % reviews.length;
+  renderSlide();
+}
+
+// ===== Задание 14. prevSlide() =====
+function prevSlide() {
+  // + reviews.length нужен, чтобы с 0 не получить -1, а перейти на 2
+  currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
+  renderSlide();
+}
+
+// ===== Задание 15. Подключение кнопок =====
+document.querySelector('#prev-review').addEventListener('click', prevSlide);
+document.querySelector('#next-review').addEventListener('click', nextSlide);
+renderSlide();   // показываем первый отзыв при загрузке
+
+
+// ==================================================
+// ЛАБОРАТОРНАЯ №12. Методы массивов и динамическое портфолио
+// ==================================================
+
+// ===== Задание 1. Массив проектов (12 объектов: по 4 лендинга, магазина, приложения) =====
+// React есть только в магазинах и приложениях, в лендингах его нет
+const projects = [
+  { id: 1, title: 'Creative Studio', description: 'Лендинг для творческой студии с галереей работ.',
+    category: 'landing', technologies: ['HTML', 'CSS'], rating: 5, year: 2024, image: 'images/project-1.svg' },
+  { id: 2, title: 'Fitness Club', description: 'Одностраничный сайт фитнес-клуба с расписанием.',
+    category: 'landing', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 4, year: 2025, image: 'images/project-2.svg' },
+  { id: 3, title: 'Travel Agency', description: 'Лендинг турагентства с адаптивной сеткой.',
+    category: 'landing', technologies: ['HTML', 'CSS'], rating: 3, year: 2023, image: 'images/project-3.svg' },
+  { id: 4, title: 'Coffee House', description: 'Лендинг кофейни с меню и формой заказа.',
+    category: 'landing', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 4, year: 2026, image: 'images/project-4.svg' },
+  { id: 5, title: 'Book Store', description: 'Интернет-магазин книг с каталогом.',
+    category: 'shop', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 4, year: 2024, image: 'images/project-5.svg' },
+  { id: 6, title: 'Green Market', description: 'Магазин фермерских продуктов с корзиной.',
+    category: 'shop', technologies: ['HTML', 'CSS', 'JavaScript', 'React'], rating: 5, year: 2026, image: 'images/project-6.svg' },
+  { id: 7, title: 'Sneaker Shop', description: 'Магазин кроссовок с карточками товаров.',
+    category: 'shop', technologies: ['HTML', 'CSS'], rating: 3, year: 2023, image: 'images/project-7.svg' },
+  { id: 8, title: 'Tech Store', description: 'Магазин электроники с фильтрами.',
+    category: 'shop', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 5, year: 2025, image: 'images/project-8.svg' },
+  { id: 9, title: 'Todo App', description: 'Приложение для списка задач.',
+    category: 'app', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 4, year: 2024, image: 'images/project-9.svg' },
+  { id: 10, title: 'Weather App', description: 'Приложение с прогнозом погоды по городу.',
+    category: 'app', technologies: ['HTML', 'CSS', 'JavaScript', 'React'], rating: 5, year: 2026, image: 'images/project-10.svg' },
+  { id: 11, title: 'Budget Tracker', description: 'Учёт доходов и расходов с диаграммой.',
+    category: 'app', technologies: ['HTML', 'CSS', 'JavaScript', 'React'], rating: 4, year: 2025, image: 'images/project-11.svg' },
+  { id: 12, title: 'Notes App', description: 'Приложение для заметок с цветными метками.',
+    category: 'app', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 3, year: 2023, image: 'images/project-12.svg' }
+];
+console.log('Всего проектов: ' + projects.length);
+
+// ===== Задание 4. map(): названия проектов =====
+const projectTitles = projects.map(function (project) {
+  return project.title;
+});
+console.log('Названия проектов:', projectTitles);
+
+// ===== Задание 5. find(): поиск проекта по ID =====
+const foundProject = projects.find(function (project) {
+  return project.id === 6;
+});
+console.log('Проект с id 6:', foundProject);
+
+const missingProject = projects.find(function (project) {
+  return project.id === 99;
+});
+console.log('Проект с id 99:', missingProject); // undefined
+// Если проекта нет, find вернёт undefined, а у undefined нет свойств: missingProject.title вызовет ошибку.
+if (missingProject !== undefined) {
+  console.log(missingProject.title);
+}
+
+// ===== Задание 6. some() и includes(): есть ли проект с технологией =====
+const hasReact = projects.some(function (project) {
+  return project.technologies.includes('React');
+});
+const hasVue = projects.some(function (project) {
+  return project.technologies.includes('Vue');
+});
+console.log('Есть проект с React:', hasReact); // true
+console.log('Есть проект с Vue:', hasVue);     // false
+
+// ===== Задание 7. Создание одной карточки =====
+function createProjectCard(project) {
+  const card = document.createElement('article');
+  card.classList.add('project-card');
+
+  const image = document.createElement('img');
+  image.classList.add('project-image');
+  image.src = project.image;
+  image.alt = 'Проект ' + project.title;
+
+  const info = document.createElement('div');
+  info.classList.add('project-info');
+
+  const title = document.createElement('h3');
+  title.textContent = project.title;
+
+  const description = document.createElement('p');
+  description.textContent = project.description;
+
+  const tags = document.createElement('div');
+  tags.classList.add('project-tags');
+  project.technologies.forEach(function (tech) {
+    const tag = document.createElement('span');
+    tag.textContent = tech;
+    tags.appendChild(tag);
+  });
+
+  const footer = document.createElement('div');
+  footer.classList.add('project-footer');
+
+  const rating = document.createElement('span');
+  rating.classList.add('project-rating');
+  rating.textContent = '★'.repeat(project.rating) + '☆'.repeat(5 - project.rating);
+
+  const year = document.createElement('span');
+  year.textContent = project.year;
+
+  footer.appendChild(rating);
+  footer.appendChild(year);
+
+  info.appendChild(title);
+  info.appendChild(description);
+  info.appendChild(tags);
+  info.appendChild(footer);
+
+  card.appendChild(image);
+  card.appendChild(info);
+  return card;
+}
+
+// ===== Задание 8. Вывод карточек (первые limit штук) =====
+const projectsList = document.querySelector('#projects-list');
+
+function renderProjects(list, limit = 4) {
+  projectsList.textContent = '';               // очищаем контейнер, чтобы карточки не дублировались
+  const visible = list.slice(0, limit);        // берём первые limit проектов
+  visible.forEach(function (project) {
+    projectsList.appendChild(createProjectCard(project));
+  });
+}
+
+// ===== Задание 9. Фильтр по категории =====
+function filterProjects(list, category = 'all') {
+  if (category === 'all') {
+    return list;
+  }
+  return list.filter(function (project) {
+    return project.category === category;
+  });
+}
+
+// ===== Задание 10. Фильтр по технологии =====
+function filterByTechnology(list, technology = 'all') {
+  if (technology === 'all') {
+    return list;
+  }
+  return list.filter(function (project) {
+    return project.technologies.includes(technology);
+  });
+}
+
+// ===== Задание 11. Сортировка (на копии массива) =====
+function sortProjects(list, sortBy = 'default') {
+  const copy = [...list];                      // Spread: исходный массив не меняем
+  if (sortBy === 'title-asc') {
+    copy.sort(function (a, b) { return a.title.localeCompare(b.title); });
+  } else if (sortBy === 'title-desc') {
+    copy.sort(function (a, b) { return b.title.localeCompare(a.title); });
+  } else if (sortBy === 'rating') {
+    copy.sort(function (a, b) { return b.rating - a.rating; });
+  } else if (sortBy === 'year') {
+    copy.sort(function (a, b) { return b.year - a.year; });
+  }
+  return copy;
+}
+
+// ===== Задание 12. Счётчик =====
+const countElement = document.querySelector('#count');
+
+function updateCounter(count) {
+  const shown = Math.min(count, limit);        // показано не больше, чем limit
+  countElement.textContent = 'Найдено: ' + count + ' из ' + projects.length + ' · Показано: ' + shown;
+}
+
+// ===== Задание 13. Состояние и «Показать ещё» =====
+// Единое состояние (задание 15)
+let category = 'all';
+let technology = 'all';
+let sortBy = 'default';
+let limit = 4;
+
+const showMoreButton = document.querySelector('#show-more');
+
+function showMore() {
+  limit = limit + 4;
+  updateProjects();
+}
+
+// ===== Задание 14. Empty State и кнопка «Показать ещё» =====
+const emptyState = document.querySelector('#empty-state');
+
+function updateEmptyState(list) {
+  emptyState.classList.toggle('hidden', list.length !== 0);        // сообщение только при 0 проектов
+  showMoreButton.classList.toggle('hidden', limit >= list.length); // кнопка скрыта, если показано всё
+}
+
+// ===== Задание 15. Единое обновление =====
+function updateProjects() {
+  const byCategory = filterProjects(projects, category);
+  const byTechnology = filterByTechnology(byCategory, technology);
+  const sorted = sortProjects(byTechnology, sortBy);
+  renderProjects(sorted, limit);
+  updateCounter(sorted.length);
+  updateEmptyState(sorted);
+}
+
+// Кнопки категорий (задание 9)
+const categoryButtons = document.querySelectorAll('.category');
+categoryButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    category = button.dataset.category;        // читаем data-category
+    categoryButtons.forEach(function (item) {
+      item.classList.remove('active');
+    });
+    button.classList.add('active');
+    limit = 4;                                 // при смене фильтра лимит сбрасывается
+    updateProjects();
+  });
+});
+
+// Select технологий (задание 10)
+document.querySelector('#tech').addEventListener('change', function (event) {
+  technology = event.target.value;
+  limit = 4;
+  updateProjects();
+});
+
+// Select сортировки (задание 11)
+document.querySelector('#sort').addEventListener('change', function (event) {
+  sortBy = event.target.value;
+  limit = 4;
+  updateProjects();
+});
+
+// Кнопка «Показать ещё» (задание 13)
+showMoreButton.addEventListener('click', showMore);
+
+// Начальный вызов после подключения событий
+updateProjects();

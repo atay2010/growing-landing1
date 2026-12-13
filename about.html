@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/about.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="about.html">Обо мне</a><a href="index.html#services">Услуги</a><a href="index.html#projects">Проекты</a><a href="index.html#contact">Контакты</a>
+        </nav>
+        <a class="header-cta" href="index.html#contact">Обсудить проект <span>↗</span></a>
+    </div>
+</header>
+
+<main>
+    <!-- Лабораторная №6 -->
+    <section class="section container">
+        <div class="section-heading">
+            <div>
+                <p class="section-label">Обо мне</p>
+                <h2 id="about-title">Страница загружается...</h2>
+            </div>
+            <a class="about-link-placeholder" href="index.html">← На главную</a>
+        </div>
+
+        <div class="about-page-grid">
+
+            <div class="about-panel">
+                <h3>Профиль</h3>
+                <p>Имя: <strong id="profile-name"></strong></p>
+                <p>Профессия: <strong id="profile-profession"></strong></p>
+                <p>Город: <strong id="profile-city"></strong></p>
+                <p>Возраст: <strong id="profile-age"></strong></p>
+                <p>Студент: <strong id="profile-student"></strong></p>
+                <p id="profile-about"></p>
+            </div>
+
+            <div class="about-panel">
+                <h3>Моя статистика</h3>
+                <p>Завершено проектов: <strong id="stat-done"></strong></p>
+                <p>Новых проектов: <strong id="stat-new"></strong></p>
+                <p>Всего проектов: <strong id="stat-total"></strong></p>
+                <p>Осталось до плана: <strong id="stat-left"></strong></p>
+                <p>Часов работы: <strong id="stat-hours"></strong></p>
+                <p>Среднее в месяц: <strong id="stat-average"></strong></p>
+                <p>Остаток от деления на 3: <strong id="stat-rest"></strong></p>
+                <p>Баллы: <strong id="stat-points"></strong></p>
+                <p>Number('5') + 2 = <strong id="stat-number"></strong></p>
+                <p>String(всего) = <strong id="stat-string"></strong></p>
+            </div>
+
+            <div class="about-panel">
+                <h3>Строки</h3>
+                <p>Длина имени: <strong id="text-length"></strong></p>
+                <p>Проект: <strong id="text-project"></strong></p>
+                <p>Профессия: <strong id="text-profession"></strong></p>
+                <p id="text-concat"></p>
+                <p id="text-template"></p>
+            </div>
+
+            <div class="about-panel">
+                <h3>Проверка типов</h3>
+                <p>typeof имени: <strong id="type-name"></strong></p>
+                <p>typeof возраста: <strong id="type-age"></strong></p>
+                <p>typeof статуса: <strong id="type-student"></strong></p>
+                <p>'5' + 2 = <strong id="type-concat"></strong></p>
+                <p>Number('5') + 2 = <strong id="type-number"></strong></p>
+                <p>Number('Привет') = <strong id="type-nan"></strong></p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Лабораторная №7 -->
+    <section class="section section-soft" id="lab7">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">Лабораторная №7</p>
+                    <h2>Условия и <em>логика.</em></h2>
+                </div>
+                <p class="section-intro">Результаты считаются в JavaScript с помощью if, switch, логических операторов и тернарного оператора.</p>
+            </div>
+
+            <div class="lab-grid">
+
+                <!-- Задание 1 -->
+                <div class="result-box result-level">
+                    <h3>Мой уровень разработчика</h3>
+                    <p>Проектов: <strong id="in-projects"></strong></p>
+                    <p>Опыт (месяцев): <strong id="in-experience"></strong></p>
+                    <p>Уровень: <strong id="dev-level"></strong></p>
+                    <p>Возрастной статус: <strong id="age-status"></strong></p>
+                    <p>Статус Junior: <strong id="junior-status"></strong></p>
+                </div>
+
+                <!-- Задание 2 -->
+                <div class="result-box result-access">
+                    <h3>Доступ и стоимость услуг</h3>
+                    <p>Роль: <strong id="in-role"></strong></p>
+                    <p>Зарегистрирован: <strong id="in-registered"></strong></p>
+                    <p>Доступ: <strong id="access-status"></strong></p>
+                    <p>Исходная цена: <strong id="price-original"></strong></p>
+                    <p>Скидка: <strong id="discount-percent"></strong></p>
+                    <p>Сумма скидки: <strong id="discount-sum"></strong></p>
+                    <p>Итоговая стоимость: <strong id="price-final"></strong></p>
+                </div>
+
+                <!-- Задание 3 -->
+                <div class="result-box result-category">
+                    <h3>Выбор категории проекта</h3>
+                    <label for="projectType">Тип проекта:</label>
+                    <select id="projectType" class="select-field">
+                        <option value="web" selected>Веб-сайт</option>
+                        <option value="mobile">Мобильное приложение</option>
+                        <option value="game">Игра</option>
+                        <option value="design">UX/UI дизайн</option>
+                        <option value="other">Другое</option>
+                    </select>
+                    <p>Категория: <strong id="category-name"></strong></p>
+                    <p>Описание: <strong id="category-description"></strong></p>
+                    <p>Пример: <strong id="category-example"></strong></p>
+                </div>
+
+                <!-- Задание 4 -->
+                <div class="result-box result-card">
+                    <h3>Итоговая карточка разработчика</h3>
+                    <div class="card-columns">
+                        <div>
+                            <p>Имя: <strong id="card-name"></strong></p>
+                            <p>Возраст: <strong id="card-age"></strong></p>
+                            <p>Проектов: <strong id="card-projects"></strong></p>
+                            <p>Уровень: <strong id="card-level"></strong></p>
+                            <p>Опыт: <strong id="card-experience"></strong></p>
+                            <p>Junior: <strong id="card-junior"></strong></p>
+                        </div>
+                        <div>
+                            <p>Категория: <strong id="card-category"></strong></p>
+                            <p>Описание: <strong id="card-description"></strong></p>
+                            <p>Пример: <strong id="card-example"></strong></p>
+                            <p>Доступ: <strong id="card-access"></strong></p>
+                            <p>Цена: <strong id="card-original"></strong></p>
+                            <p>Скидка: <strong id="card-discount"></strong></p>
+                            <p>Итого: <strong id="card-final"></strong></p>
+                            <p>Статус проекта: <strong id="card-status"></strong></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <span>Учебный проект · Growing Landing</span>
+        <a href="#top">Наверх ↑</a>
+    </div>
+</footer>
+</body>
+</html>
