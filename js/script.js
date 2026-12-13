@@ -165,9 +165,9 @@ for (let i = 0; i < developer.skills.length; i++) {
 
 // ===== Задание 11. Массив developer.services =====
 developer.services = [
-  { icon: '◈', title: 'Лендинги', description: 'Современные одностраничные сайты с понятной структурой.' },
-  { icon: '▦', title: 'Адаптивная вёрстка', description: 'Аккуратные интерфейсы для телефона, планшета и компьютера.' },
-  { icon: '⌘', title: 'Интерактивность', description: 'Кнопки, формы и динамические элементы — скоро на JavaScript.' }
+  { icon: '◈', value: 'landing', title: 'Лендинги', description: 'Современные одностраничные сайты с понятной структурой.' },
+  { icon: '▦', value: 'responsive', title: 'Адаптивная вёрстка', description: 'Аккуратные интерфейсы для телефона, планшета и компьютера.' },
+  { icon: '⌘', value: 'interactive', title: 'Интерактивность', description: 'Кнопки, формы и динамические элементы — скоро на JavaScript.' }
 ];
 console.log(developer.services[0].title);
 console.log(developer.services.length);
@@ -349,10 +349,21 @@ function createServiceCard(service, index) {
   arrow.classList.add('card-arrow');
   arrow.textContent = '↗';
 
+  // лаб. 13: кнопка «Заказать», значение услуги хранится в data-service
+  const orderButton = document.createElement('button');
+  orderButton.type = 'button';
+  orderButton.classList.add('service-order');
+  orderButton.textContent = 'Заказать';
+  orderButton.dataset.service = service.value;
+  orderButton.addEventListener('click', function () {
+    chooseService(orderButton.dataset.service);
+  });
+
   card.appendChild(icon);
   card.appendChild(number);
   card.appendChild(title);
   card.appendChild(description);
+  card.appendChild(orderButton);
   card.appendChild(arrow);
   return card;
 }
@@ -373,6 +384,7 @@ renderServices(developer.services);
 if (developer.services.length === 3) {
   developer.services.push({
     icon: '❖',
+    value: 'webapp',
     title: 'Веб-приложения',
     description: 'Небольшие приложения с формами, списками и поиском.'
   });
@@ -803,12 +815,8 @@ console.log('Поиск "zzz":', searchProjects(projects, 'zzz').length);       
 // ===== Задания 6–7. Форма обратной связи и получение данных =====
 const contactForm = document.querySelector('#contact-form');
 
-contactForm.addEventListener('submit', function (event) {
-  event.preventDefault();                          // страница не перезагружается
-  const data = new FormData(contactForm);          // собираем поля с атрибутом name
-  console.log(Object.fromEntries(data));           // объект: ключи = name полей
-  console.log('Согласие:', data.get('agreement')); // "on" если отмечен, null если нет
-});
+// Обработчик submit находится ниже, после функций проверки (задание 13)
+
 
 // ===== Задания 8–12. Элементы формы и функции проверки =====
 const nameInput = document.querySelector('#contact-name');
@@ -930,3 +938,45 @@ phoneInput.addEventListener('blur', validatePhone);
 messageInput.addEventListener('blur', validateMessage);
 serviceSelect.addEventListener('change', validateService);
 agreementInput.addEventListener('change', validateAgreement);
+
+
+// ===== Задание 13. Общая валидация и отправка =====
+function clearForm() {
+  const fields = [nameInput, emailInput, phoneInput, serviceSelect, messageInput, agreementInput];
+  const errors = [nameError, emailError, phoneError, serviceError, messageError, agreementError];
+  fields.forEach(function (field) {
+    field.classList.remove('valid', 'invalid');
+    field.removeAttribute('aria-invalid');
+  });
+  errors.forEach(function (error) {
+    error.textContent = '';
+  });
+  messageCount.textContent = '0 / 500';
+}
+
+contactForm.addEventListener('submit', function (event) {
+  event.preventDefault();                       // страница не перезагружается
+  formFeedback.textContent = '';
+
+  // вызываем все шесть проверок отдельно, чтобы все ошибки показались сразу
+  const a = validateName(), b = validateEmail();
+  const c = validatePhone(), e = validateService();
+  const f = validateMessage(), g = validateAgreement();
+  if (!(a && b && c && e && f && g)) {
+    return;                                     // есть ошибки: форму не очищаем
+  }
+
+  const data = Object.fromEntries(new FormData(contactForm));
+  console.log('Данные формы:', data);            // «отправка» без сервера
+  formFeedback.textContent = 'Спасибо, ' + data.name.trim() + '! Заявка принята (проверено локально, без сервера).';
+  contactForm.reset();                          // возвращаем начальные значения полей
+  clearForm();                                  // убираем стили, ошибки и обнуляем счётчик
+});
+
+// ===== Задание 14. Кнопка «Заказать» выбирает услугу в форме =====
+function chooseService(value) {
+  serviceSelect.value = value;                  // value услуги = value нужного option
+  validateService();
+  contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  nameInput.focus({ preventScroll: true });     // фокус на имя, прокрутку делает scrollIntoView
+}
