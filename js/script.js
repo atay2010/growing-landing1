@@ -809,3 +809,124 @@ contactForm.addEventListener('submit', function (event) {
   console.log(Object.fromEntries(data));           // объект: ключи = name полей
   console.log('Согласие:', data.get('agreement')); // "on" если отмечен, null если нет
 });
+
+// ===== Задания 8–12. Элементы формы и функции проверки =====
+const nameInput = document.querySelector('#contact-name');
+const emailInput = document.querySelector('#contact-email');
+const phoneInput = document.querySelector('#contact-phone');
+const serviceSelect = document.querySelector('#contact-service');
+const messageInput = document.querySelector('#contact-message');
+const agreementInput = document.querySelector('#contact-agreement');
+
+const nameError = document.querySelector('#name-error');
+const emailError = document.querySelector('#email-error');
+const phoneError = document.querySelector('#phone-error');
+const serviceError = document.querySelector('#service-error');
+const messageError = document.querySelector('#message-error');
+const agreementError = document.querySelector('#agreement-error');
+const messageCount = document.querySelector('#message-count');
+const formFeedback = document.querySelector('#form-feedback');
+
+// Регулярные выражения
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;   // буквы любого языка, между словами пробел или дефис
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;     // что-то@что-то.что-то
+const phoneRe = /^\+996\d{9}$/;                   // +996 и ровно 9 цифр
+
+// Показывает ошибку (или успех) и возвращает true, если ошибки нет
+function showResult(input, error, message) {
+  error.textContent = message;
+  input.classList.toggle('invalid', message !== '');
+  input.classList.toggle('valid', message === '');
+  input.setAttribute('aria-invalid', String(message !== ''));
+  return message === '';
+}
+
+// ===== Задание 8. Имя =====
+function validateName() {
+  const value = nameInput.value.trim();
+  let message = '';
+  if (value === '') {
+    message = 'Введите имя';
+  } else if (value.length < 2 || value.length > 50) {
+    message = 'Имя должно содержать от 2 до 50 символов';
+  } else if (nameRe.test(value) === false) {
+    message = 'Имя может содержать только буквы, пробел или дефис';
+  }
+  return showResult(nameInput, nameError, message);
+}
+
+// ===== Задание 9. Email =====
+function validateEmail() {
+  const value = emailInput.value.trim();
+  let message = '';
+  if (value === '') {
+    message = 'Введите email';
+  } else if (emailRe.test(value) === false) {
+    message = 'Введите корректный email, например student@example.com';
+  }
+  return showResult(emailInput, emailError, message);
+}
+
+// ===== Задание 10. Телефон =====
+function validatePhone() {
+  const phone = phoneInput.value.trim().replace(/[\s()-]/g, '');   // убираем пробелы, скобки и дефисы
+  let message = '';
+  if (phone === '') {
+    message = 'Введите телефон';
+  } else if (phoneRe.test(phone) === false) {
+    message = 'Телефон в формате +996 (700) 123-456: код +996 и 9 цифр';
+  }
+  return showResult(phoneInput, phoneError, message);
+}
+
+// ===== Задание 11. Маска телефона =====
+phoneInput.addEventListener('input', function () {
+  let digits = phoneInput.value.replace(/\D/g, '');   // оставляем только цифры
+  if (digits.startsWith('996')) {
+    digits = digits.slice(3);                          // код страны уже есть в маске, убираем его из цифр
+  }
+  if (digits.startsWith('0')) {
+    digits = digits.slice(1);                          // номер вида 0700..., убираем ведущий ноль
+  }
+  digits = digits.slice(0, 9);                         // национальная часть: максимум 9 цифр
+
+  let result = digits ? `+996 (${digits.slice(0, 3)}` : '';
+  if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+  if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+  phoneInput.value = result;
+});
+
+// ===== Задание 12. Услуга, сообщение, согласие =====
+function validateService() {
+  const message = serviceSelect.value === '' ? 'Выберите услугу' : '';
+  return showResult(serviceSelect, serviceError, message);
+}
+
+function validateMessage() {
+  const length = messageInput.value.trim().length;
+  let message = '';
+  if (length < 10) {
+    message = 'Сообщение должно содержать минимум 10 символов';
+  } else if (length > 500) {
+    message = 'Сообщение не длиннее 500 символов';
+  }
+  return showResult(messageInput, messageError, message);
+}
+
+function validateAgreement() {
+  const message = agreementInput.checked ? '' : 'Нужно согласие на обработку данных';
+  return showResult(agreementInput, agreementError, message);
+}
+
+// Счётчик фактической длины сообщения
+messageInput.addEventListener('input', function () {
+  messageCount.textContent = messageInput.value.length + ' / 500';
+});
+
+// Проверка поля при уходе из него (blur) и при выборе (change)
+nameInput.addEventListener('blur', validateName);
+emailInput.addEventListener('blur', validateEmail);
+phoneInput.addEventListener('blur', validatePhone);
+messageInput.addEventListener('blur', validateMessage);
+serviceSelect.addEventListener('change', validateService);
+agreementInput.addEventListener('change', validateAgreement);
