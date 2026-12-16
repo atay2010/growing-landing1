@@ -924,9 +924,11 @@ function validateAgreement() {
 }
 
 // Счётчик фактической длины сообщения
-messageInput.addEventListener('input', function () {
+function updateMessageCounter() {
   messageCount.textContent = messageInput.value.length + ' / 500';
-});
+}
+
+messageInput.addEventListener('input', updateMessageCounter);
 
 // Проверка поля при уходе из него (blur) и при выборе (change)
 nameInput.addEventListener('blur', validateName);
@@ -1046,3 +1048,20 @@ categoryButtons.forEach(function (button) {
 });
 document.querySelector('#tech').addEventListener('change', saveFilters);
 document.querySelector('#sort').addEventListener('change', saveFilters);
+
+// ===== Задание 5. Сохранение черновика =====
+// Сохраняем только текст сообщения. При успешной отправке ключ draft удаляется (см. отправку формы).
+messageInput.value = localStorage.getItem('draft') ?? '';   // восстановили текст (если ключа нет - пустая строка)
+updateMessageCounter();                                      // и счётчик символов
+
+messageInput.addEventListener('input', function () {
+  localStorage.setItem('draft', messageInput.value);
+});
+
+// ===== Задание 6. SessionStorage: счётчик загрузок в этой вкладке =====
+const visits = Number(sessionStorage.getItem('visits') ?? 0) + 1;   // значения в Storage - строки, поэтому Number()
+sessionStorage.setItem('visits', String(visits));
+document.querySelector('#visits').textContent = visits;
+console.log('Загрузок страницы в этой вкладке:', visits);
+// Отличие: sessionStorage живёт, пока открыта вкладка (переживает F5), а новая вкладка начинает с нуля;
+// localStorage хранится и после закрытия браузера и общий для всех вкладок этого origin.

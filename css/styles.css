@@ -1781,3 +1781,8 @@ body.dark .contact-form select {
     color: #cfc4ff;
     white-space: pre-wrap;
 }
+
+.visits {
+    color: var(--muted);
+    font-size: .85rem;
+}
