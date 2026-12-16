@@ -980,3 +980,25 @@ function chooseService(value) {
   contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
   nameInput.focus({ preventScroll: true });     // фокус на имя, прокрутку делает scrollIntoView
 }
+
+
+// ==================================================
+// ЛАБОРАТОРНАЯ №14. JSON, Storage, таймеры и Promise
+// ==================================================
+
+// ===== Задание 1. Работа с JSON =====
+const jsonProjects = JSON.stringify(projects);     // массив -> строка
+const restoredProjects = JSON.parse(jsonProjects); // строка -> снова массив
+console.log('Тип jsonProjects:', typeof jsonProjects);                 // string
+console.log('Проектов до и после:', projects.length, restoredProjects.length);
+
+// Функция читает из LocalStorage и превращает строку в данные.
+// Если ключа нет или JSON повреждён, возвращаем запасное значение.
+function readStorage(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? JSON.stringify(fallback));
+  } catch (error) {
+    console.log('Повреждённый JSON в ключе', key);
+    return fallback;
+  }
+}

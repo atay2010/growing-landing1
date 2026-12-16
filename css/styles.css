@@ -1746,3 +1746,38 @@ body.dark .contact-form select {
     background: var(--accent);
     color: white;
 }
+
+
+/* ===== Лабораторная №14. Тестовая страница Storage ===== */
+.test-box {
+    padding: 3rem 0;
+}
+
+.test-warning {
+    border: 1px solid #f2a60d;
+    border-radius: .7rem;
+    padding: 1rem 1.2rem;
+    background: #fff8e8;
+    color: #6b4a00;
+}
+
+.test-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin: 1.2rem 0;
+}
+
+.test-buttons .button {
+    padding: .8rem 1.2rem;
+    cursor: pointer;
+}
+
+.test-log {
+    min-height: 8rem;
+    border-radius: .7rem;
+    padding: 1rem;
+    background: #1f1d33;
+    color: #cfc4ff;
+    white-space: pre-wrap;
+}
