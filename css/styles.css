@@ -1818,6 +1818,11 @@ body.dark .contact-form select {
     outline-offset: 2px;
 }
 
+#favorites-toggle {
+    gap: .3rem;
+    white-space: nowrap;
+}
+
 #favorites-toggle.active {
     background: #e0245e;
     border-color: #e0245e;
