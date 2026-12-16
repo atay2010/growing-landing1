@@ -1904,3 +1904,167 @@ body.dark #favorites-toggle.active {
 #form-status.error {
     color: #ff9a9a;
 }
+
+
+/* ===== Лабораторная №15. Состояния загрузки данных ===== */
+.content-status {
+    margin: 1rem 0;
+    padding: 1rem 1.2rem;
+    border: 1px dashed var(--border);
+    border-radius: .8rem;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.content-status.error {
+    border-color: #e5484d;
+    color: #c62828;
+}
+
+body.dark .content-status.error {
+    color: #ff9a9a;
+}
+
+.retry-button {
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+/* ===== Лабораторная №15. Блог ===== */
+.blog-tools {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.blog-tools > div:first-child {
+    flex: 1;
+}
+
+.blog-tools label {
+    display: block;
+    margin-bottom: .4rem;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.blog-tools input,
+.blog-tools select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    padding: .9rem 1rem;
+    background: #fafaff;
+    color: var(--ink);
+    font: inherit;
+    font-size: .95rem;
+}
+
+.blog-tools > div:last-child {
+    width: 16rem;
+}
+
+body.dark .blog-tools input,
+body.dark .blog-tools select {
+    background: #1f1d33;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    align-items: start;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+body.dark .blog-card {
+    background: #232139;
+}
+
+.blog-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    text-transform: capitalize;
+}
+
+.blog-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.blog-card .blog-author {
+    color: var(--accent);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.blog-card .button {
+    align-self: flex-start;
+    padding: .6rem 1.1rem;
+    cursor: pointer;
+}
+
+.comments {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.comments li {
+    padding: .8rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.comments strong,
+.comments span {
+    display: block;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+.comments span {
+    color: var(--muted);
+}
+
+/* Демо-страница API */
+.demo-output {
+    padding: 1rem;
+    border-radius: .8rem;
+    background: #1b1a2d;
+    color: #e9e6ff;
+    font-size: .85rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 64rem) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 40rem) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-tools {
+        flex-direction: column;
+    }
+
+    .blog-tools > div:last-child {
+        width: 100%;
+    }
+}
