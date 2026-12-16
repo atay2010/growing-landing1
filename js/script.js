@@ -794,11 +794,7 @@ updateProjects();
 const searchInput = document.querySelector('#project-search');
 const clearSearchButton = document.querySelector('#clear-search');
 
-searchInput.addEventListener('input', function () {
-  query = searchInput.value;   // строка из поля попадает в состояние
-  limit = 4;                   // новый запрос: снова показываем первые 4
-  updateProjects();
-});
+// Лаб. 14: обработчик input заменён на версию с Debounce (см. раздел «Лабораторная №14», задание 11)
 
 clearSearchButton.addEventListener('click', function () {
   searchInput.value = '';      // очищаем поле
@@ -1125,3 +1121,42 @@ document.querySelector('#favorites-toggle').addEventListener('click', function (
 });
 
 updateProjects();           // перерисовка с уже прочитанным избранным
+
+// ===== Задания 9–10. Автоматический слайдер и управление таймером =====
+const slider = document.querySelector('#reviews-slider');
+let intervalId = null;          // id таймера; null значит «таймера нет»
+
+function startSlider() {
+  if (intervalId !== null) return;            // таймер уже запущен: второй не создаём
+  intervalId = setInterval(nextSlide, 5000);  // каждые 5 секунд следующий отзыв
+}
+
+function stopSlider() {
+  clearInterval(intervalId);
+  intervalId = null;                          // clearInterval сам переменную не сбрасывает
+}
+
+slider.addEventListener('mouseenter', stopSlider);   // курсор на отзывах: пауза
+slider.addEventListener('mouseleave', startSlider);  // курсор ушёл: снова едем
+startSlider();                                       // запуск после начального отображения отзыва
+
+// ===== Задание 11. Debounce для поиска =====
+// Возвращает новую функцию: каждый вызов отменяет прежний таймер и ставит новый
+function debounce(fn, delay = 300) {
+  let timerId;
+  return function (...args) {                 // rest собирает аргументы в массив
+    clearTimeout(timerId);
+    timerId = setTimeout(function () {
+      fn(...args);                            // spread передаёт их обратно в функцию
+    }, delay);
+  };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);   // создаём один раз, а не при каждом input
+
+searchInput.addEventListener('input', function () {
+  query = searchInput.value;   // состояние обновляем сразу
+  limit = 4;
+  delayedUpdate();             // а рендер откладываем на 300 мс
+});
+// Кнопка «Очистить» (лаб. 13) вызывает updateProjects() сразу, без задержки

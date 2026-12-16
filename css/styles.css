@@ -1851,3 +1851,9 @@ body.dark #favorites-toggle.active {
         flex: 1;
     }
 }
+
+
+/* ===== Лабораторная №14. Слайдер отзывов ===== */
+.reviews-slider {
+    max-width: 48rem;
+}
