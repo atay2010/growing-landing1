@@ -410,23 +410,20 @@ const themeButton = document.querySelector('.theme-toggle');
 console.log(themeButton);   // если вывелось null, значит селектор неверный
 
 // ===== Задания 3, 4, 5. Клик по кнопке темы =====
-themeButton.addEventListener('click', function (event) {
-  // 3. event - объект события: type это тип, target это элемент, на который нажали
-  console.log(event.type, event.target);
+// Лаба 14: тема теперь сохраняется в LocalStorage (задание 3)
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);   // второй аргумент: true - добавить, false - убрать
+  themeButton.textContent = dark ? '☀' : '☾';
+  themeButton.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+  themeButton.setAttribute('aria-pressed', String(dark));
+}
 
-  // 4. toggle: если класса dark нет - добавит, если есть - уберёт
-  document.body.classList.toggle('dark');
+applyTheme(localStorage.getItem('theme') === 'dark');   // при загрузке берём сохранённую тему
 
-  // 5. проверяем, какая сейчас тема, и меняем иконку и aria-атрибуты
-  if (document.body.classList.contains('dark')) {
-    themeButton.textContent = '☀';
-    themeButton.setAttribute('aria-label', 'Включить светлую тему');
-    themeButton.setAttribute('aria-pressed', 'true');
-  } else {
-    themeButton.textContent = '☾';
-    themeButton.setAttribute('aria-label', 'Включить тёмную тему');
-    themeButton.setAttribute('aria-pressed', 'false');
-  }
+themeButton.addEventListener('click', function () {
+  const dark = !document.body.classList.contains('dark');   // какой станет тема после клика
+  applyTheme(dark);
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
 });
 
 // ===== Задание 6. Исследуем FAQ =====
@@ -1002,3 +999,50 @@ function readStorage(key, fallback) {
     return fallback;
   }
 }
+
+// ===== Задание 3. Сохранение темы =====
+// Код находится в разделе «События» (applyTheme и обработчик клика): там заменён прежний обработчик.
+
+// ===== Задание 4. Сохранение фильтров =====
+// Допустимые значения берём из самой страницы, чтобы не восстановить что-то неправильное
+const allowedCategories = ['all', 'landing', 'shop', 'app'];
+const allowedTechnologies = ['all', 'HTML', 'CSS', 'JavaScript', 'React'];
+const allowedSorts = ['default', 'title-asc', 'title-desc', 'rating', 'year'];
+
+function saveFilters() {
+  localStorage.setItem('filters', JSON.stringify({
+    category: category,
+    technology: technology,
+    sortBy: sortBy
+  }));
+}
+
+// Показываем на странице то, что лежит в переменных состояния
+function showFiltersOnPage() {
+  categoryButtons.forEach(function (button) {
+    button.classList.toggle('active', button.dataset.category === category);
+  });
+  document.querySelector('#tech').value = technology;
+  document.querySelector('#sort').value = sortBy;
+}
+
+// Восстановление при загрузке
+const savedFilters = readStorage('filters', {});
+if (allowedCategories.includes(savedFilters.category)) {
+  category = savedFilters.category;
+}
+if (allowedTechnologies.includes(savedFilters.technology)) {
+  technology = savedFilters.technology;
+}
+if (allowedSorts.includes(savedFilters.sortBy)) {
+  sortBy = savedFilters.sortBy;
+}
+showFiltersOnPage();
+updateProjects();
+
+// Сохраняем при изменении любого фильтра (слушатели кликов и change уже есть, добавляем ещё по одному)
+categoryButtons.forEach(function (button) {
+  button.addEventListener('click', saveFilters);
+});
+document.querySelector('#tech').addEventListener('change', saveFilters);
+document.querySelector('#sort').addEventListener('change', saveFilters);
