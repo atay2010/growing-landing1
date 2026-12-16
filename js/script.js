@@ -642,6 +642,20 @@ function createProjectCard(project) {
 
   card.appendChild(image);
   card.appendChild(info);
+
+  // лаб. 14: кнопка-сердечко (хранится только id проекта)
+  const isFavorite = favorites.includes(project.id);
+  const heart = document.createElement('button');
+  heart.type = 'button';
+  heart.classList.add('favorite-button');
+  heart.textContent = isFavorite ? '♥' : '♡';
+  heart.setAttribute('aria-pressed', String(isFavorite));
+  heart.setAttribute('aria-label', 'Избранное: ' + project.title);
+  heart.addEventListener('click', function () {
+    toggleFavorite(project.id);
+  });
+  card.appendChild(heart);
+
   return card;
 }
 
@@ -706,6 +720,8 @@ let category = 'all';
 let technology = 'all';
 let sortBy = 'default';
 let limit = 4;
+let onlyFavorites = false;   // лаб. 14: показывать только избранные
+let favorites = [];          // лаб. 14: ID избранных проектов (заполняется из LocalStorage ниже)
 
 const showMoreButton = document.querySelector('#show-more');
 
@@ -727,10 +743,12 @@ function updateProjects() {
   const bySearch = searchProjects(projects, query);       // лаб. 13: сначала поиск
   const byCategory = filterProjects(bySearch, category);
   const byTechnology = filterByTechnology(byCategory, technology);
-  const sorted = sortProjects(byTechnology, sortBy);
+  const byFavorites = filterFavorites(byTechnology);      // лаб. 14: фильтр избранного
+  const sorted = sortProjects(byFavorites, sortBy);
   renderProjects(sorted, limit);
   updateCounter(sorted.length);
   updateEmptyState(sorted);
+  updateFavoritesButton();
 }
 
 // Кнопки категорий (задание 9)
@@ -1065,3 +1083,45 @@ document.querySelector('#visits').textContent = visits;
 console.log('Загрузок страницы в этой вкладке:', visits);
 // Отличие: sessionStorage живёт, пока открыта вкладка (переживает F5), а новая вкладка начинает с нуля;
 // localStorage хранится и после закрытия браузера и общий для всех вкладок этого origin.
+
+// ===== Задание 7. Избранные проекты =====
+// Читаем сохранённые ID. Эту строку нужно выполнить до первой отрисовки карточек,
+// поэтому она стоит здесь, а сразу после неё карточки перерисовываются ещё раз.
+favorites = readStorage('favorites', []);
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(function (item) {   // убираем этот id
+      return item !== id;
+    });
+  } else {
+    favorites.push(id);                              // добавляем id
+  }
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+  updateProjects();                                  // перерисовываем карточки и счётчик
+}
+
+// ===== Задание 8. Фильтрация избранного =====
+function filterFavorites(list) {
+  return onlyFavorites
+    ? list.filter(function (project) {
+        return favorites.includes(project.id);
+      })
+    : list;
+}
+
+// Счётчик показывает ВСЕ избранные (не только те, что прошли фильтры)
+function updateFavoritesButton() {
+  const button = document.querySelector('#favorites-toggle');
+  document.querySelector('#favorites-count').textContent = favorites.length;
+  button.classList.toggle('active', onlyFavorites);
+  button.setAttribute('aria-pressed', String(onlyFavorites));
+}
+
+document.querySelector('#favorites-toggle').addEventListener('click', function () {
+  onlyFavorites = !onlyFavorites;
+  limit = 4;                // при смене режима снова показываем первые 4
+  updateProjects();
+});
+
+updateProjects();           // перерисовка с уже прочитанным избранным
