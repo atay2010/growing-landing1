@@ -844,7 +844,6 @@ const serviceError = document.querySelector('#service-error');
 const messageError = document.querySelector('#message-error');
 const agreementError = document.querySelector('#agreement-error');
 const messageCount = document.querySelector('#message-count');
-const formFeedback = document.querySelector('#form-feedback');
 
 // Регулярные выражения
 const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;   // буквы любого языка, между словами пробел или дефис
@@ -967,24 +966,7 @@ function clearForm() {
   messageCount.textContent = '0 / 500';
 }
 
-contactForm.addEventListener('submit', function (event) {
-  event.preventDefault();                       // страница не перезагружается
-  formFeedback.textContent = '';
-
-  // вызываем все шесть проверок отдельно, чтобы все ошибки показались сразу
-  const a = validateName(), b = validateEmail();
-  const c = validatePhone(), e = validateService();
-  const f = validateMessage(), g = validateAgreement();
-  if (!(a && b && c && e && f && g)) {
-    return;                                     // есть ошибки: форму не очищаем
-  }
-
-  const data = Object.fromEntries(new FormData(contactForm));
-  console.log('Данные формы:', data);            // «отправка» без сервера
-  formFeedback.textContent = 'Спасибо, ' + data.name.trim() + '! Заявка принята (проверено локально, без сервера).';
-  contactForm.reset();                          // возвращаем начальные значения полей
-  clearForm();                                  // убираем стили, ошибки и обнуляем счётчик
-});
+// Лаб. 14: прежний обработчик submit заменён на асинхронный (см. раздел «Лабораторная №14», задание 13)
 
 // ===== Задание 14. Кнопка «Заказать» выбирает услугу в форме =====
 function chooseService(value) {
@@ -1160,3 +1142,76 @@ searchInput.addEventListener('input', function () {
   delayedUpdate();             // а рендер откладываем на 300 мс
 });
 // Кнопка «Очистить» (лаб. 13) вызывает updateProjects() сразу, без задержки
+
+// ===== Задание 12. Создание Promise =====
+// Имитация отправки на сервер: через 2 секунды либо успех, либо ошибка
+function sendForm(success = true) {
+  return new Promise(function (resolve, reject) {
+    setTimeout(function () {
+      if (success) {
+        resolve('Заявка принята!');
+      } else {
+        reject(new Error('Ошибка отправки'));
+      }
+    }, 2000);
+  });
+}
+
+// Проверка обоих сценариев через then / catch / finally (результат смотрим в консоли)
+sendForm(true)
+  .then(function (message) { console.log('Promise true:', message); })
+  .catch(function (error) { console.log('Promise true, ошибка:', error.message); })
+  .finally(function () { console.log('finally (true)'); });
+
+sendForm(false)
+  .then(function (message) { console.log('Promise false:', message); })
+  .catch(function (error) { console.log('Promise false, ошибка:', error.message); })
+  .finally(function () { console.log('finally (false)'); });
+
+// ===== Задание 14. Состояния интерфейса =====
+const formStatus = document.querySelector('#form-status');
+const spinner = formStatus.querySelector('.spinner');
+const statusText = document.querySelector('#status-text');
+const sendBtn = document.querySelector('#send-btn');
+
+// type: 'loading', 'success' или 'error'
+function setState(type, message = '') {
+  formStatus.classList.remove('loading', 'success', 'error');
+  formStatus.classList.add(type);
+  formStatus.hidden = false;
+  spinner.hidden = type !== 'loading';      // спиннер виден только при загрузке
+  statusText.textContent = message;
+  sendBtn.disabled = type === 'loading';    // пока идёт отправка, кнопка заблокирована
+}
+
+// ===== Задание 13. Асинхронная обработка формы =====
+let sending = false;   // флаг: идёт ли отправка прямо сейчас
+
+contactForm.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  if (sending) return;                      // повторный submit во время отправки игнорируем
+
+  // все шесть проверок из лабораторной №13 запускаем отдельно, чтобы показались все ошибки
+  const checks = [validateName(), validateEmail(), validatePhone(),
+    validateService(), validateMessage(), validateAgreement()];
+  if (!checks.every(Boolean)) return;       // есть ошибка: ничего не отправляем
+
+  const data = Object.fromEntries(new FormData(contactForm));   // данные собираем до блокировки кнопки
+  console.log('Данные формы:', data);
+
+  sending = true;
+  setState('loading', 'Отправляем...');
+
+  try {
+    const result = await sendForm(Math.random() > 0.3);   // примерно в 30% случаев будет ошибка
+    contactForm.reset();
+    clearForm();                                          // убрали ошибки, стили и обнулили счётчик
+    localStorage.removeItem('draft');                     // успех: черновик больше не нужен
+    setState('success', result);
+  } catch (error) {
+    setState('error', error.message);                     // при ошибке данные и черновик остаются
+  } finally {
+    sending = false;
+    sendBtn.disabled = false;                             // повторная отправка снова возможна
+  }
+});
