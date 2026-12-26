@@ -48,6 +48,7 @@ if (button) {
     button.disabled = true;
     try {
       await runDemo(function (title, data) {
+        console.log(title, data);   // ответ виден и в Console
         output.textContent += '== ' + title + ' ==\n' + JSON.stringify(data, null, 2) + '\n\n';
       });
     } catch (error) {

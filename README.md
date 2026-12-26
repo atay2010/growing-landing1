@@ -46,11 +46,13 @@ HTML, CSS и Vanilla JavaScript. Без библиотек и сборщиков
 
 ## Публичная ссылка
 
-GitHub Pages: _вставить ссылку после публикации_ (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+GitHub Pages: https://atay2010.github.io/growing-landing1/
 
 ## Скриншот
 
-_Добавить скриншот сайта в папку `screenshots/` и подключить его здесь._
+![Главная страница](screenshots/main.png)
+
+![Проекты](screenshots/projects.png)
 
 ## Структура
 
